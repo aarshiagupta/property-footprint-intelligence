@@ -29,8 +29,9 @@ corners and other irregular shapes.
 Our end goal is a system that automatically extracts building footprints
 from satellite imagery and detects errors in them for the property
 industry, such as buildings incorrectly marked as demolished or merged.
-We may also integrate National Structure Inventory (NSI) data to connect
-footprints with property attributes.
+We will use National Structure Inventory (NSI) records with Overture
+footprints, plant errors of known type and size, and measure how many a
+footprint-based check can find.
 
 ## Footprint Analysis
 Before applying anomaly detection at scale, we practice our methods on
@@ -44,66 +45,87 @@ centroids fall outside irregular footprints. These zip codes serve as
 test areas for developing and validating the methods we will use in Q2.
 
 ## Data Sources
-| Source | What it provides | Status |
+| Source | What it provides | How we get it |
 |---|---|---|
-| OpenStreetMap | Building footprints, downloaded via the OSM API | In use |
-| Census ZCTA boundaries | Zip code boundary polygons used to fetch footprints | In use |
-| Microsoft Building Footprints | ML-extracted footprints | Under consideration |
-| Overture Maps | Combined global building footprints | Used for exploration |
-| National Structure Inventory | Structure-level property attributes | Possible for Q2 |
+| OpenStreetMap | Building footprints | `src/data/fetch_osm.py` (Overpass API via osmnx) |
+| Census ZCTA boundaries | ZIP code boundary polygons | `src/data/fetch_osm.py` (Census TIGERweb) |
+| Overture Maps (release 2026-11-18.0) | OSM + Microsoft ML footprints, used to check OSM coverage | `src/data/fetch_overture.py` (public S3, read by DuckDB) |
+| National Structure Inventory | Structure records (use, size, value) for the Q2 proposal | `notebooks/proposal/prelim_nsi_overture.py` (USACE API) |
 
-Data files are not stored in this repo. Running the fetch script `src/data/fetch_osm.py` downloads
-them into `data/raw/`. All footprints are reprojected to EPSG:32611
-(UTM zone 11N, in meters) so that distances, buffers, and areas are
-measured in meters.
+No account or API key is needed for any of them. Data files are not stored in
+this repo: the scripts download them into `data/raw/` (git-ignored). All
+footprints are reprojected to EPSG:32611 (UTM zone 11N, in meters) so that
+distances, buffers, and areas are measured in meters.
 
 ## Repository Structure
-    building-footprint-quality/
+    property-footprint-intelligence/
     ├── README.md
     ├── requirements.txt
-    ├── .gitignore
-    │
+    ├── run_report.py                  # rebuilds every number/figure in the Q1 report
     ├── data/                          # not tracked in git
     │   ├── raw/
     │   └── processed/
-    │
+    ├── reports/
+    │   ├── results/                   # one JSON per ZIP + displacement_sweep.csv
+    │   └── figures/                   # figures used in the report
     ├── src/
     │   ├── data/
-    │   │   └── fetch_osm.py           # zip code → OSM footprints → saved file
+    │   │   ├── fetch_osm.py           # ZIP code -> OSM footprints + ZIP boundary
+    │   │   └── fetch_overture.py      # ZIP code -> Overture footprints
     │   └── footprints/
-    │       ├── metrics.py             # building counts, vertices, areas
-    │       ├── manipulate.py          # shifting, buffering, intersections
-    │       └── checks.py              # negative buffers, centroid checks
-    │
+    │       ├── metrics.py             # load into DuckDB; counts, vertices, areas
+    │       ├── manipulate.py          # shifting footprints + overlap detector
+    │       └── checks.py              # neighbours, negative buffers, centroids
     ├── notebooks/
     │   ├── exploration/               # GIS and spatial SQL fundamentals
-    │   │   ├── duckdb_basics.ipynb
-    │   │   ├── duckdb_spatial.ipynb
-    │   │   └── overture_buildings.ipynb
-    │   └── footprint_analysis/        # one notebook per test area
-    │       ├── 92103_hillcrest.ipynb
-    │       ├── 92104_north_park.ipynb
-    │       ├── 92037_la_jolla.ipynb
-    │       └── 92105_city_heights.ipynb
-    │
+    │   ├── footprint_analysis/        # one notebook per ZIP + reentrant corners (92104)
+    │   └── proposal/                  # NSI vs Overture check for the Q2 proposal
     └── docs/
-        ├── literature/                # notes on papers and foundation models
+        ├── literature/                # notes on papers
         └── osm_contributions.md       # our OpenStreetMap edits
 
 ## Setup
+Python 3.12.
+
+    python -m venv .venv
+    source .venv/bin/activate
     pip install -r requirements.txt
 
-## Usage
-Fetch building footprints for a zip code:
+## Reproducing the Q1 report
+1. Download the data for each ZIP (about 1-3 minutes per ZIP):
 
-    python src/data/fetch_osm.py --zip 92103
+        for z in 92103 92104 92105 92037; do
+          python src/data/fetch_osm.py --zip $z
+          python src/data/fetch_overture.py --zip $z
+        done
 
-Then open the matching notebook in `notebooks/footprint_analysis/`.
+2. Rebuild all results and figures (a few minutes):
+
+        python run_report.py
+
+   This runs, for every ZIP: shape statistics, the original 5 m east shift,
+   a sweep of shifts (1, 2, 5, 10 m in random directions, 5 seeds each, 25% of
+   buildings), neighbour counts, negative buffers, centroid checks, and the
+   OSM vs Overture coverage comparison. Outputs go to `reports/results/` and
+   `reports/figures/`. All random choices use fixed seeds, so numbers repeat exactly.
+
+3. The per-ZIP notebooks in `notebooks/footprint_analysis/` are the original
+   homework walkthroughs (open after step 1).
+
+## Q2 proposal data check
+After step 1 above:
+
+    python notebooks/proposal/prelim_nsi_overture.py --zips 92103 92104 92105 92037
+
+This downloads NSI records for each ZIP and compares them with the Overture
+footprints (results in `notebooks/proposal/prelim_results.json`).
 
 ## Status
 - [x] GIS and spatial SQL fundamentals (DuckDB, Overture, OSM)
 - [x] Manual OSM mapping
-- [ ] OSM footprint fetching by zip code
-- [ ] Footprint profiling and manipulation in four test areas
-- [ ] Footprint anomaly detection (concave corners, irregular shapes)
+- [x] OSM footprint fetching by zip code
+- [x] Footprint profiling and manipulation in four test areas
+- [x] Reentrant (concave) corner detection in SQL (92104)
+- [x] Displacement sweep and OSM vs Overture coverage check (Q1 report)
+- [x] NSI vs Overture feasibility check (Q2 proposal)
 - [ ] Automated extraction and error detection (Q2)
