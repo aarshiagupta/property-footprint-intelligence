@@ -1,0 +1,148 @@
+{
+  "92103": {
+    "zip": "92103",
+    "nsi_records": 8200,
+    "nsi_by_damage_category": {
+      "RES": 6365,
+      "COM": 1556,
+      "PUB": 194,
+      "IND": 85
+    },
+    "nsi_by_source": {
+      "P": 6391,
+      "H": 1809
+    },
+    "overture_footprints": 8973,
+    "overture_by_source": {
+      "OpenStreetMap": 7945,
+      "Microsoft ML Buildings": 1028
+    },
+    "overture_with_class_tag": 1270,
+    "nsi_inside_a_footprint": 7875,
+    "pct_inside": 96.0,
+    "outside_total": 325,
+    "outside_median_dist_m": 2.7,
+    "outside_within_5m": 200,
+    "footprints_with_0_1_2plus_records": [
+      2063,
+      6321,
+      589
+    ],
+    "agr1_records": 421,
+    "agr1_by_source": {
+      "H": 416,
+      "P": 5
+    },
+    "res1_single_match_n": 3480,
+    "res1_median_sqft_per_story_over_footprint": 0.72
+  },
+  "92104": {
+    "zip": "92104",
+    "nsi_records": 10824,
+    "nsi_by_damage_category": {
+      "RES": 9526,
+      "COM": 1124,
+      "PUB": 116,
+      "IND": 58
+    },
+    "nsi_by_source": {
+      "P": 9535,
+      "H": 1289
+    },
+    "overture_footprints": 12673,
+    "overture_by_source": {
+      "OpenStreetMap": 9873,
+      "Microsoft ML Buildings": 2800
+    },
+    "overture_with_class_tag": 628,
+    "nsi_inside_a_footprint": 10452,
+    "pct_inside": 96.6,
+    "outside_total": 372,
+    "outside_median_dist_m": 3.4,
+    "outside_within_5m": 235,
+    "footprints_with_0_1_2plus_records": [
+      3054,
+      9000,
+      619
+    ],
+    "agr1_records": 290,
+    "agr1_by_source": {
+      "H": 290
+    },
+    "res1_single_match_n": 4335,
+    "res1_median_sqft_per_story_over_footprint": 0.72
+  },
+  "92105": {
+    "zip": "92105",
+    "nsi_records": 12784,
+    "nsi_by_damage_category": {
+      "RES": 11203,
+      "COM": 1314,
+      "PUB": 193,
+      "IND": 74
+    },
+    "nsi_by_source": {
+      "P": 11207,
+      "H": 1577
+    },
+    "overture_footprints": 13426,
+    "overture_by_source": {
+      "Microsoft ML Buildings": 8064,
+      "OpenStreetMap": 5362
+    },
+    "overture_with_class_tag": 378,
+    "nsi_inside_a_footprint": 11867,
+    "pct_inside": 92.8,
+    "outside_total": 917,
+    "outside_median_dist_m": 11.4,
+    "outside_within_5m": 228,
+    "footprints_with_0_1_2plus_records": [
+      2507,
+      10192,
+      727
+    ],
+    "agr1_records": 35,
+    "agr1_by_source": {
+      "H": 35
+    },
+    "res1_single_match_n": 6211,
+    "res1_median_sqft_per_story_over_footprint": 0.62
+  },
+  "92037": {
+    "zip": "92037",
+    "nsi_records": 14281,
+    "nsi_by_damage_category": {
+      "RES": 11191,
+      "COM": 2470,
+      "PUB": 535,
+      "IND": 85
+    },
+    "nsi_by_source": {
+      "P": 11277,
+      "H": 3004
+    },
+    "overture_footprints": 14650,
+    "overture_by_source": {
+      "OpenStreetMap": 14307,
+      "Microsoft ML Buildings": 343
+    },
+    "overture_with_class_tag": 2132,
+    "nsi_inside_a_footprint": 13422,
+    "pct_inside": 94.0,
+    "outside_total": 859,
+    "outside_median_dist_m": 1.5,
+    "outside_within_5m": 636,
+    "footprints_with_0_1_2plus_records": [
+      3263,
+      10385,
+      1002
+    ],
+    "agr1_records": 217,
+    "agr1_by_source": {
+      "H": 203,
+      "P": 14
+    },
+    "res1_single_match_n": 7948,
+    "res1_median_sqft_per_story_over_footprint": 0.67
+  }
+}

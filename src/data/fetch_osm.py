@@ -26,6 +26,13 @@ ZCTA_URL = (
     "PUMA_TAD_TAZ_UGA_ZCTA/MapServer/7/query"
 )
 UTM_CRS = "EPSG:32611"  # UTM zone 11N, units = meters (covers San Diego)
+# Public Overpass servers, tried in order. The main one (overpass-api.de)
+# refuses connections when it is overloaded or rate-limits an address.
+OVERPASS_URLS = [
+    "https://overpass-api.de/api",
+    "https://overpass.kumi.systems/api",
+    "https://overpass.private.coffee/api",
+]
 RAW_DIR = Path(__file__).resolve().parents[2] / "data" / "raw"
 
 
@@ -48,7 +55,16 @@ def fetch_zcta_boundary(zip_code: str) -> gpd.GeoDataFrame:
 def fetch_buildings(boundary: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
     """Download OSM building footprints inside the boundary polygon."""
     polygon = boundary.geometry.union_all()
-    gdf = ox.features_from_polygon(polygon, tags={"building": True})
+    gdf = None
+    for url in OVERPASS_URLS:
+        ox.settings.overpass_url = url
+        try:
+            gdf = ox.features_from_polygon(polygon, tags={"building": True})
+            break
+        except Exception as err:  # connection refused, timeout, rate limit
+            print(f"  {url} failed ({type(err).__name__}); trying the next server")
+    if gdf is None:
+        raise RuntimeError("All Overpass servers failed; try again in a few minutes.")
 
     # OSM returns a (element type, osmid) index, e.g. ("way", 12345).
     # Some "buildings" are mapped as points or lines; footprints must be areas.

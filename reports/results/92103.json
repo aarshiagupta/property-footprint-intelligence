@@ -1,0 +1,67 @@
+{
+  "zip": "92103",
+  "neighbourhood": "Hillcrest",
+  "area_km2": 9.54,
+  "basic": {
+    "n_buildings": 7966,
+    "pct_5_points_rectangle_like": 53.1,
+    "pct_over_20_points": 3.5,
+    "vertices_max": 94,
+    "area_median_m2": 163.3,
+    "area_p10_m2": 53.3,
+    "area_p90_m2": 407.1,
+    "buildings_per_km2": 835
+  },
+  "shift_5m_east": {
+    "distance_m": 5,
+    "seed": 180,
+    "direction": "east",
+    "n_shifted": 1992,
+    "newly_flagged": 963,
+    "recall": 0.23744979919678716,
+    "precision": 0.49117341640706125
+  },
+  "shift_5m_north": {
+    "distance_m": 5,
+    "seed": 180,
+    "direction": "north",
+    "n_shifted": 1992,
+    "newly_flagged": 1392,
+    "recall": 0.3458835341365462,
+    "precision": 0.4949712643678161
+  },
+  "neighbours_5m": {
+    "radius_m": 5,
+    "no_neighbour": 994,
+    "pct_no_neighbour": 12.5,
+    "median_neighbours": 2.0,
+    "buffer_and_dwithin_disagree_on": 8,
+    "pairs_overlapping_gt_1m2": 3,
+    "exact_duplicate_geometries": 0
+  },
+  "negative_buffers": {
+    "buffer_-2m": {
+      "empty": 177,
+      "pct_empty": 2.2
+    },
+    "buffer_-5m": {
+      "empty": 3916,
+      "pct_empty": 49.2
+    }
+  },
+  "centroids": {
+    "n_centroid_outside": 122,
+    "pct_centroid_outside": 1.53,
+    "n_point_on_surface_outside": 0
+  },
+  "coverage": {
+    "osm_buildings": 7966,
+    "overture_total": 8973,
+    "overture_by_source": {
+      "OpenStreetMap": 7945,
+      "Microsoft ML Buildings": 1028
+    },
+    "overture_ml_only": 1028,
+    "pct_overture_from_ml": 11.5
+  }
+}

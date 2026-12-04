@@ -1,0 +1,56 @@
+{
+  "zip": "92104",
+  "overture_release": "2026-11-18.0",
+  "overture_footprints": 12673,
+  "overture_by_source": {
+    "OpenStreetMap": 9873,
+    "Microsoft ML Buildings": 2800
+  },
+  "nsi_records": 10824,
+  "nsi_by_damage_category": {
+    "RES": 9526,
+    "COM": 1124,
+    "PUB": 116,
+    "IND": 58
+  },
+  "nsi_top_occtypes": {
+    "RES1-1SNB": 3915,
+    "RES3A": 3104,
+    "RES3C": 738,
+    "RES3B": 629,
+    "RES1-2SNB": 512,
+    "COM1": 328,
+    "RES3D": 301,
+    "AGR1": 290
+  },
+  "nsi_by_source": {
+    "P": 9535,
+    "H": 1289
+  },
+  "nsi_inside_a_footprint": 10452,
+  "pct_inside": 96.6,
+  "outside_median_dist_m": 3.4,
+  "outside_within_5m": 235,
+  "outside_total": 372,
+  "footprints_by_n_records": {
+    "0": 3054,
+    "1": 9000,
+    "2": 513,
+    "3": 62,
+    "4": 19,
+    "5": 10,
+    "6": 5,
+    "7": 1,
+    "8": 4,
+    "9": 2,
+    "10": 2,
+    "11": 1
+  },
+  "agr1_records": 290,
+  "agr1_by_source": {
+    "H": 290
+  },
+  "agr1_median_footprint_m2": 174.1,
+  "res1_single_match_n": 4335,
+  "res1_median_sqft_per_story_over_footprint": 0.72
+}
