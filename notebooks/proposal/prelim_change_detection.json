@@ -1,0 +1,361 @@
+{
+  "cleanup_median_by_sigma": [
+    {
+      "sigma_m": 0.25,
+      "iou_noisy": 0.947,
+      "iou_regularized": 0.946,
+      "hausdorff_noisy": 0.647,
+      "hausdorff_regularized": 0.791,
+      "area_ratio_noisy": 1.0,
+      "area_ratio_regularized": 1.0,
+      "vertices_true": 10.0,
+      "vertices_noisy": 69.0,
+      "vertices_regularized": 8.0,
+      "square_corners_true": 1.0,
+      "square_corners_noisy": 0.111,
+      "square_corners_regularized": 0.757
+    },
+    {
+      "sigma_m": 0.5,
+      "iou_noisy": 0.898,
+      "iou_regularized": 0.897,
+      "hausdorff_noisy": 1.259,
+      "hausdorff_regularized": 1.569,
+      "area_ratio_noisy": 0.999,
+      "area_ratio_regularized": 1.0,
+      "vertices_true": 10.0,
+      "vertices_noisy": 67.0,
+      "vertices_regularized": 17.0,
+      "square_corners_true": 1.0,
+      "square_corners_noisy": 0.095,
+      "square_corners_regularized": 0.286
+    },
+    {
+      "sigma_m": 1.0,
+      "iou_noisy": 0.805,
+      "iou_regularized": 0.796,
+      "hausdorff_noisy": 2.413,
+      "hausdorff_regularized": 2.678,
+      "area_ratio_noisy": 0.991,
+      "area_ratio_regularized": 0.996,
+      "vertices_true": 10.0,
+      "vertices_noisy": 62.0,
+      "vertices_regularized": 30.0,
+      "square_corners_true": 1.0,
+      "square_corners_noisy": 0.081,
+      "square_corners_regularized": 0.192
+    }
+  ],
+  "cleanup_median_by_zip": [
+    {
+      "zip": "92037",
+      "sigma_m": 0.25,
+      "iou_noisy": 0.947,
+      "iou_regularized": 0.946
+    },
+    {
+      "zip": "92037",
+      "sigma_m": 0.5,
+      "iou_noisy": 0.898,
+      "iou_regularized": 0.897
+    },
+    {
+      "zip": "92037",
+      "sigma_m": 1.0,
+      "iou_noisy": 0.805,
+      "iou_regularized": 0.796
+    }
+  ],
+  "change_detection": {
+    "92037": {
+      "sigma=0.25 m, shift<=1.0 m": {
+        "naive": {
+          "unchanged": {
+            "recall": 0.858,
+            "precision": 0.99,
+            "n_true": 850
+          },
+          "changed": {
+            "recall": 0.86,
+            "precision": 0.262,
+            "n_true": 50
+          },
+          "new": {
+            "recall": 1.0,
+            "precision": 1.0,
+            "n_true": 50
+          },
+          "demolished": {
+            "recall": 1.0,
+            "precision": 1.0,
+            "n_true": 50
+          },
+          "accuracy": 0.872
+        },
+        "aligned": {
+          "unchanged": {
+            "recall": 1.0,
+            "precision": 0.988,
+            "n_true": 850
+          },
+          "changed": {
+            "recall": 0.8,
+            "precision": 1.0,
+            "n_true": 50
+          },
+          "new": {
+            "recall": 1.0,
+            "precision": 1.0,
+            "n_true": 50
+          },
+          "demolished": {
+            "recall": 1.0,
+            "precision": 1.0,
+            "n_true": 50
+          },
+          "accuracy": 0.99
+        }
+      },
+      "sigma=0.25 m, shift<=5.0 m": {
+        "naive": {
+          "unchanged": {
+            "recall": 0.134,
+            "precision": 1.0,
+            "n_true": 850
+          },
+          "changed": {
+            "recall": 0.8,
+            "precision": 0.067,
+            "n_true": 50
+          },
+          "new": {
+            "recall": 1.0,
+            "precision": 0.98,
+            "n_true": 50
+          },
+          "demolished": {
+            "recall": 1.0,
+            "precision": 0.214,
+            "n_true": 50
+          },
+          "accuracy": 0.254
+        },
+        "aligned": {
+          "unchanged": {
+            "recall": 1.0,
+            "precision": 0.985,
+            "n_true": 850
+          },
+          "changed": {
+            "recall": 0.74,
+            "precision": 1.0,
+            "n_true": 50
+          },
+          "new": {
+            "recall": 1.0,
+            "precision": 1.0,
+            "n_true": 50
+          },
+          "demolished": {
+            "recall": 1.0,
+            "precision": 1.0,
+            "n_true": 50
+          },
+          "accuracy": 0.987
+        }
+      },
+      "sigma=0.25 m, shift<=10.0 m": {
+        "naive": {
+          "unchanged": {
+            "recall": 0.038,
+            "precision": 1.0,
+            "n_true": 850
+          },
+          "changed": {
+            "recall": 0.54,
+            "precision": 0.074,
+            "n_true": 50
+          },
+          "new": {
+            "recall": 0.98,
+            "precision": 0.803,
+            "n_true": 50
+          },
+          "demolished": {
+            "recall": 1.0,
+            "precision": 0.091,
+            "n_true": 49
+          },
+          "accuracy": 0.157
+        },
+        "aligned": {
+          "unchanged": {
+            "recall": 0.786,
+            "precision": 0.991,
+            "n_true": 850
+          },
+          "changed": {
+            "recall": 0.74,
+            "precision": 1.0,
+            "n_true": 50
+          },
+          "new": {
+            "recall": 1.0,
+            "precision": 0.82,
+            "n_true": 50
+          },
+          "demolished": {
+            "recall": 1.0,
+            "precision": 0.216,
+            "n_true": 49
+          },
+          "accuracy": 0.805
+        }
+      },
+      "sigma=0.5 m, shift<=1.0 m": {
+        "naive": {
+          "unchanged": {
+            "recall": 0.726,
+            "precision": 0.994,
+            "n_true": 850
+          },
+          "changed": {
+            "recall": 0.92,
+            "precision": 0.165,
+            "n_true": 50
+          },
+          "new": {
+            "recall": 1.0,
+            "precision": 1.0,
+            "n_true": 50
+          },
+          "demolished": {
+            "recall": 1.0,
+            "precision": 1.0,
+            "n_true": 50
+          },
+          "accuracy": 0.763
+        },
+        "aligned": {
+          "unchanged": {
+            "recall": 0.925,
+            "precision": 0.992,
+            "n_true": 850
+          },
+          "changed": {
+            "recall": 0.88,
+            "precision": 0.407,
+            "n_true": 50
+          },
+          "new": {
+            "recall": 1.0,
+            "precision": 1.0,
+            "n_true": 50
+          },
+          "demolished": {
+            "recall": 1.0,
+            "precision": 1.0,
+            "n_true": 50
+          },
+          "accuracy": 0.93
+        }
+      },
+      "sigma=0.5 m, shift<=5.0 m": {
+        "naive": {
+          "unchanged": {
+            "recall": 0.093,
+            "precision": 0.988,
+            "n_true": 850
+          },
+          "changed": {
+            "recall": 0.72,
+            "precision": 0.055,
+            "n_true": 50
+          },
+          "new": {
+            "recall": 1.0,
+            "precision": 0.98,
+            "n_true": 50
+          },
+          "demolished": {
+            "recall": 1.0,
+            "precision": 0.239,
+            "n_true": 50
+          },
+          "accuracy": 0.215
+        },
+        "aligned": {
+          "unchanged": {
+            "recall": 0.946,
+            "precision": 0.995,
+            "n_true": 850
+          },
+          "changed": {
+            "recall": 0.92,
+            "precision": 0.523,
+            "n_true": 50
+          },
+          "new": {
+            "recall": 1.0,
+            "precision": 0.962,
+            "n_true": 50
+          },
+          "demolished": {
+            "recall": 1.0,
+            "precision": 0.962,
+            "n_true": 50
+          },
+          "accuracy": 0.95
+        }
+      },
+      "sigma=0.5 m, shift<=10.0 m": {
+        "naive": {
+          "unchanged": {
+            "recall": 0.026,
+            "precision": 1.0,
+            "n_true": 850
+          },
+          "changed": {
+            "recall": 0.42,
+            "precision": 0.064,
+            "n_true": 50
+          },
+          "new": {
+            "recall": 0.96,
+            "precision": 0.75,
+            "n_true": 50
+          },
+          "demolished": {
+            "recall": 1.0,
+            "precision": 0.086,
+            "n_true": 50
+          },
+          "accuracy": 0.141
+        },
+        "aligned": {
+          "unchanged": {
+            "recall": 0.691,
+            "precision": 0.982,
+            "n_true": 850
+          },
+          "changed": {
+            "recall": 0.48,
+            "precision": 0.308,
+            "n_true": 50
+          },
+          "new": {
+            "recall": 0.92,
+            "precision": 0.648,
+            "n_true": 50
+          },
+          "demolished": {
+            "recall": 1.0,
+            "precision": 0.181,
+            "n_true": 45
+          },
+          "accuracy": 0.706
+        }
+      }
+    }
+  }
+}
